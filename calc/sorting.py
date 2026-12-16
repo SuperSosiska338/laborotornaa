@@ -63,6 +63,8 @@ def counting(data, descending=False, min = MIN_VALUE, max = MAX_VALUE):
     return None
 
 
+
+
 def quick(data, descending=False):
     uporadochit(data, 0, len(data) - 1, descending)
 
@@ -85,6 +87,8 @@ def uporadochit(data, left, right, descending):
             j -= 1
     uporadochit(data, left, j, descending)
     uporadochit(data, i, right, descending)
+
+
 
 def merge(data, descending=False):
     uporadochit_fusion(data, 0, len(data) - 1, descending)
@@ -113,6 +117,8 @@ def slit(data,left,mid,right,descending):
     
     data[left:right + 1] = result
 
+
+
 def proseat(data, i, size, descending):
     while True:
         choose = i
@@ -124,6 +130,38 @@ def proseat(data, i, size, descending):
             return
         data[i], data[choose] = data[choose], data[i]
         i = choose
+
+
+# 2 4 5 1 6 9
+# 2 4 9 1 6 5                 
+# 2 6 9 1 4 5
+# 9 6 2 1 4 5
+# 9 6 5 1 4 2 
+#
+#    2
+#  4    5
+# 1 6    9 
+#
+#    2
+#  4   9
+# 1 6    5
+#
+#    2
+#  6   9
+# 1 4   5
+#
+#    9
+#  6   2
+# 1 4    5
+#
+#     9
+#  6     5
+# 1 4      2
+#
+# 2 6 5 1 4 \9
+# 2 5 1 4 \6 9
+#  
+
 
 
 def heap(data, descending=False):

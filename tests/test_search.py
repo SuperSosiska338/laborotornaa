@@ -13,5 +13,3 @@ class SearchTests(unittest.TestCase):
         self.assertIsNone(binary_search([], 5))
 
 
-if __name__ == "__main__":
-    unittest.main()

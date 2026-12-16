@@ -252,9 +252,11 @@ def print_search(args):
     
 
 def print_select(args):
+    start = time.perf_counter()
     data = read_mas(args.input)
     result = statistika(data, args.rank, seed=args.seed)
-    print(f"Значение порядковой статистики: {result}")
+    elapsed_time = time.perf_counter() - start
+    print(f"Значение порядковой статистики: {result}, Время:{elapsed_time}")
 
 
 def print_shuffle(args):
@@ -290,20 +292,21 @@ def main(argv):
         "shuffle": print_shuffle
     }
 
-
+    start = time.perf_counter()
     try:
-     
         func = handlers.get(args.command)
         if func:
-            return func(args)
-     
+            return func(args)   
     except (ValueError, OSError, KeyError) as error:
         err = str(error)
         if isinstance(error, OSError):
             err = "Файл не открывается"
         print(f"Ошибка:{err}", file=sys.stderr)
         return 1
-
+    finally:
+        elapsed_time = time.perf_counter() - start
+        print(f"Время выполнения команды: {elapsed_time:.6f} с", file=sys.stderr)
+    
     return 0
 
       

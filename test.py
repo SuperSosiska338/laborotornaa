@@ -1,19 +1,24 @@
 from calc.sorting import *
-from mathtool import *
+from calc.arrays import *
 import time
 
 
-data = read_mas("example.txt")
+data = fill_full(5000)
 
 
-start = time.perf_counter()
-counting(data.copy())
-elapsed_time = time.perf_counter() - start
-print(elapsed_time)
+def sorting(func):
+    datac = data.copy()
+    start = time.perf_counter()
+    func(datac)
+    elapsed_time = time.perf_counter() - start
+    print(datac[-5:])
+    print(func,elapsed_time)
 
-start = time.perf_counter()
-counting(data.copy(), min = -100, max= 100)
-elapsed_time = time.perf_counter() - start
-print(elapsed_time)
-
+sorting(heap)
+sorting(merge)
+sorting(quick)
+sorting(counting)
+sorting(insertion)
+sorting(selection)
+#sorting(bubble)
 

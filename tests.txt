@@ -407,6 +407,9 @@ __________________________________________________________________
 Ошибка: массив не упорядочен по возрастанию
 Код возврата: 1
 
+__________________________________________________________________
+
+
 Команда: python mathtool.py sort -m quick -i time_test_1.txt -o sorted.txt
 Время операции sort (quick): 0.004885 с
 Записано элементов: 1000 в файл sorted.txt
@@ -439,6 +442,23 @@ mathtool select: error: argument -k/--rank: invalid int value: 'abc'
 Записано элементов: 9 в файл shuffled.txt
 Массив перемешан.
 
+Команда: python -m unittest discover -s tests -v
+test_composition (test_arrays.ShuffleTests.test_composition) ... ok
+test_edge_cases (test_arrays.ShuffleTests.test_edge_cases) ... ok
+test_reproducibility (test_arrays.ShuffleTests.test_reproducibility) ... ok
+test_found_and_missing (test_search.SearchTests.test_found_and_missing) ... ok
+test_all_ranks (test_selection.StatisticTests.test_all_ranks) ... ok
+test_duplicates (test_selection.StatisticTests.test_duplicates) ... ok
+test_elements (test_selection.StatisticTests.test_elements) ... ok
+test_empty_etc (test_selection.StatisticTests.test_empty_etc) ... ok
+test_invalid_rank (test_selection.StatisticTests.test_invalid_rank) ... ok
+test_sample_array (test_selection.StatisticTests.test_sample_array) ... ok
+test_all_methods (test_sorting.SortingTests.test_all_methods) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.159s
+
+OK
 
 | Кол-во элементов | Метод сортировки | Замер 1  | Замер 2  | Замер 3  | Среднее время |
 |------------------|------------------|----------|----------|----------|---------------|
