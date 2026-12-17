@@ -20,5 +20,5 @@ sorting(quick)
 sorting(counting)
 sorting(insertion)
 sorting(selection)
-#sorting(bubble)
+sorting(bubble)
 

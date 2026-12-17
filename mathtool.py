@@ -49,12 +49,11 @@ def print_stats(args):
     else:
         #num = sys.stdin.read()
         num = []
-
-    while True:
-        a = input()
-        num.append(a)
-        if a == "":           
-         break
+        while True:
+                a = input()
+                num.append(a)
+                if a == "":           
+                 break
 
     nums = ""
     for n in num:
@@ -292,7 +291,7 @@ def main(argv):
         "shuffle": print_shuffle
     }
 
-    start = time.perf_counter()
+    #start = time.perf_counter()
     try:
         func = handlers.get(args.command)
         if func:
@@ -303,9 +302,9 @@ def main(argv):
             err = "Файл не открывается"
         print(f"Ошибка:{err}", file=sys.stderr)
         return 1
-    finally:
-        elapsed_time = time.perf_counter() - start
-        print(f"Время выполнения команды: {elapsed_time:.6f} с", file=sys.stderr)
+    #finally:
+        #elapsed_time = time.perf_counter() - start
+        #print(f"Время выполнения команды: {elapsed_time:.6f} с", file=sys.stderr)
     
     return 0
 
